@@ -2,17 +2,16 @@ package eredua.beans;
 
 import java.io.Serializable;
 import java.util.Date;
-import java.util.List;
 
 import org.primefaces.event.SelectEvent;
 
 import businessLogic.BLFacade;
-import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 @Named("CreateRide")
-@SessionScoped
+@ViewScoped
 public class CreateRideBean implements Serializable{
 	
 	private static final long serialVersionUID = 1L;
