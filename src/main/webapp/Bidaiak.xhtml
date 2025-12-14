@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+<f:view>
+    <h:head> <title>Nire bidaiak</title> </h:head>
+
+    <h:body>
+        <h:form>
+            <h3>Nire bidaiak</h3>
+
+            <p:panel header="Nire erreserbak" rendered="#{loginBean.currentUser.type eq 'USER'}">
+                <p:dataTable value="#{Bidaiak.myBookings}" var="b">
+                    <p:column headerText="Jatorrizko hiria"><h:outputText value="#{b.ride.fromCity}" /></p:column>
+                    <p:column headerText="Helmuga hiria"><h:outputText value="#{b.ride.toCity}" /></p:column>
+                    <p:column headerText="Data"><h:outputText value="#{b.ride.date}" /></p:column>
+                    <p:column headerText="Gidaria"><h:outputText value="#{b.ride.driver.name}" />
+                    </p:column><p:column headerText="Erreserba ezabatu">
+    					<p:commandButton value="Erreserba ezabatu" 
+                    		action="#{Bidaiak.cancelBooking(b)}" 
+                     		update="@form">
+        					<p:confirm header="Ziur zaude?" message="Erreserba hau ezabatu nahi duzu?"/>
+    					</p:commandButton>
+					</p:column>
+                </p:dataTable>
+            </p:panel>
+
+            <p:panel header="Nire bidaiak" rendered="#{loginBean.currentUser.type eq 'DRIVER'}">
+                <p:dataTable value="#{Bidaiak.myRides}" var="r">
+                    <p:column headerText="Irteera hiria"><h:outputText value="#{r.fromCity}" /></p:column>
+                    <p:column headerText="Helmuga hiria"><h:outputText value="#{r.toCity}" /></p:column>
+                    <p:column headerText="Data"><h:outputText value="#{r.date}" /></p:column>
+                    <p:column headerText="Leku libreak"><h:outputText value="#{r.nPlaces}" /></p:column>
+                    <p:column headerText="Kostua"><h:outputText value="#{r.price}" /></p:column>
+                    
+                </p:dataTable>
+            </p:panel>
+
+            <br/>
+            <p:commandButton value="Atzera" action="SelectOption?faces-redirect=true" />
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true" width="350">
+        <p:commandButton value="Ez" type="button" styleClass="ui-confirmdialog-no ui-button-flat"/>
+        <p:commandButton value="Bai" type="button" styleClass="ui-confirmdialog-yes" />
+    </p:confirmDialog>
+        </h:form>
+    </h:body>
+</f:view>
+</html>

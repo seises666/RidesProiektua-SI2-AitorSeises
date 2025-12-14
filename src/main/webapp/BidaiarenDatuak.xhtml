@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+      
+      <f:view>
+<h:head>
+    <title>Gidariaren bidai kontsulta - RIDESJSF PROIEKTUA - Aitor Seises</title>
+</h:head>
+
+<h:body>
+<h:form>
+<h3>Gidariaren Bidaiak: #{BidaiarenDatueak.gidaria}</h3>
+            
+            <h4>Bidai kopurua: #{BidaiarenDatueak.getkopurua}</h4>
+<p:dataTable value="#{BidaiarenDatuak.rides}" var="r" style="width:450px">
+
+        <p:column headerText="Irteera hiria">
+            <h:outputText value="#{r.fromCity}" />
+        </p:column>
+
+        <p:column headerText="Helmuga hiria">
+            <h:outputText value="#{r.toCity}" />
+        </p:column>
+
+        <p:column headerText="Data">
+            <h:outputText value="#{r.date}" />
+        </p:column>
+        
+        <p:column headerText="Kostua">
+            <h:outputText value="#{r.price}" />
+        </p:column>
+    </p:dataTable>
+    <p:commandButton value="Atzera" action="GidariarenBidaiak?faces-redirect=true" />
+    </h:form>
+
+</h:body>
+</f:view>
+</html>

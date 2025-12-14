@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:ui="http://java.sun.com/jsf/facelets"
+xmlns:h="http://java.sun.com/jsf/html"
+xmlns:f="http://java.sun.com/jsf/core"
+xmlns:p="http://primefaces.org/ui">
+<f:view>
+<h:head>
+<title>Aukeraketa orria - RIDESJSF PROIEKTUA - Aitor Seises</title>
+</h:head>
+
+<h:body>
+<h:form>
+<h:messages globalOnly="true" style="color:red" />
+<h3>AUKERATU HAUETAKO BAT:</h3>
+<p:panelGrid columns="1" cellpadding="10">
+<p:commandButton value="Bidaia Sortu" action="CreateRide?faces-redirect=true" rendered="#{loginBean.driver}" />
+            
+<p:commandButton value="Bidai kontsulta" action="QueryRides?faces-redirect=true" />
+
+<p:commandButton value="Nire bidaiak kontsultatu" action="Bidaiak?faces-redirect=true" />
+
+<p:commandButton value="GIDARI BATEN BIDAI GUZTIAK ERAKUTSI ETA ZENBATU" action="GidariarenBidaiak?faces-redirect=true" />
+
+<p:commandButton value="Itxi saioa" action="#{loginBean.logout}">
+
+<p:confirm header = "Itxi saioa" message = "Ziur zaude saioa itxi nahi duzula"/>
+
+</p:commandButton>
+</p:panelGrid>
+
+<p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true" width="350">
+                <p:commandButton value="Ez" type="button" styleClass="ui-confirmdialog-no"/>
+                <p:commandButton value="Bai" type="button" styleClass="ui-confirmdialog-yes" />
+            </p:confirmDialog>
+            
+            
+</h:form>
+</h:body>
+</f:view>
+</html>

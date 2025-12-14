@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:ui="http://java.sun.com/jsf/facelets"
+xmlns:h="http://java.sun.com/jsf/html"
+xmlns:f="http://java.sun.com/jsf/core"
+xmlns:p="http://primefaces.org/ui">
+<h:head>
+<title>Login - RIDESJSF PROIEKTUA - Aitor Seises</title>
+</h:head>
+<h:body>
+    <h:form>
+        <h3>Saioa hasi</h3>
+        <p:messages id="msgs" autoUpdate="true"/>
+        
+        <h:panelGrid columns="2" cellpadding="5">
+            <p:outputLabel value="Erabiltzailea: " />
+            <p:inputText value="#{loginBean.username}" required="true" />
+            
+            <p:outputLabel value="Pasahitza : " />
+            <p:password value="#{loginBean.pasahitza}" required="true" />
+        </h:panelGrid>
+        
+        <p:commandButton value="Saioa hasi" action="#{loginBean.login}" update="@form"/>
+<p:button value="Kontu berria sortu" outcome="Register"/>
+    </h:form>
+</h:body>
+</html>

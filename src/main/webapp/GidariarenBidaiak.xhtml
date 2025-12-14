@@ -1,0 +1,32 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:ui="http://java.sun.com/jsf/facelets"
+xmlns:h="http://java.sun.com/jsf/html"
+xmlns:f="http://java.sun.com/jsf/core"
+xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>GIDARI BATEN BIDAI GUZTIAK ERAKUTSI ETA ZENBATU - RIDESJSF PROIEKTUA - Aitor Seises</title>
+</h:head>
+
+<h:body>
+<h:form id="bidaiGuztiakForm">
+<table>
+       <tr>
+       <td><p:outputLabel value="Gidaria"/></td>
+        <td><h:selectOneMenu value="#{GidariarenBidaiak.gidaria}">
+    		<f:selectItems value="#{GidariarenBidaiak.drivers}" />
+    		<f:ajax listener="#{GidariarenBidaiak.updateDriversRides}" render="driversRidesMenu" />
+			</h:selectOneMenu></td>
+		</tr>
+	</table>
+	<p:commandButton value="BIDAI GUZTIAK ERAKUTSI ETA ZENBATU" action="#{GidariarenBidaiak.bidaiakIkusi}" ajax="false"/>
+	<br></br>
+	<br></br>
+	<p:commandButton value="Atzera" action="SelectOption?faces-redirect=true" />
+	
+	
+</h:form>
+</h:body>
+</html>

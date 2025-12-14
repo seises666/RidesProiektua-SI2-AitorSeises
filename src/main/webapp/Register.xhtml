@@ -1,0 +1,54 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:ui="http://java.sun.com/jsf/facelets"
+xmlns:h="http://java.sun.com/jsf/html"
+xmlns:f="http://java.sun.com/jsf/core"
+xmlns:p="http://primefaces.org/ui">
+<f:view>
+<h:head>
+<title>Register - RIDESJSF PROIEKTUA - Aitor Seises</title>
+</h:head>
+<h:body>
+<h:form id="erregistratuForm">
+<h3>Erabiltzaile berria bazara,mesedez, sartu izena, email-a eta pasahitza kontu berria sortzeko.</h3>
+<table>
+<tr>
+<td>Izena:</td>
+<td><p:inputText id="izen" value="#{registerBean.username}"></p:inputText></td>
+</tr>
+<tr>
+<td><p:outputLabel value="Email-a:"/></td>
+<td><p:inputText id="email" value="#{registerBean.email}"></p:inputText></td>
+</tr>
+<tr>
+<td><p:outputLabel value="Pasahitza:  "/></td>
+<td><p:password id="pass" redisplay="true" value="#{registerBean.pasahitza}" >
+ <f:validateLength minimum="1"/>
+ <f:ajax execute="pass" render="mezuak"/>
+</p:password></td>
+<td> <p:message id = "mezuak" for="pass" style="color:red" /></td>
+</tr>
+
+<tr>
+<td><p:outputLabel value="Erabiltzaile mota:"/></td>
+<td><h:selectOneMenu value="#{registerBean.type}">
+    		<f:selectItem itemLabel="Bidaiaria" itemValue="USER" />
+            <f:selectItem itemLabel="Gidaria" itemValue="DRIVER" />
+			</h:selectOneMenu></td>
+</tr>
+
+</table>
+
+<p:commandButton value="Erregistratu" action="#{registerBean.register}" />
+<h:messages style="color:green"/>
+
+<h3>Kontua baldin badaukazu, sakatu botoia sesioa hasteko </h3>
+
+<p:button value="Login egin" outcome="Login"/>
+<h:messages style="color:green"/>
+
+</h:form>
+</h:body>
+</f:view>
+</html>

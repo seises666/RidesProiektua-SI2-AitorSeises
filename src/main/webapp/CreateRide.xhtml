@@ -1,0 +1,55 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:ui="http://java.sun.com/jsf/facelets"
+xmlns:h="http://java.sun.com/jsf/html"
+xmlns:f="http://java.sun.com/jsf/core"
+xmlns:p="http://primefaces.org/ui">
+<f:view>
+
+<h:head>
+<title>Sortu Bidaia - RIDESJSF PROIEKTUA - Aitor Seises</title>
+</h:head>
+
+<h:body>
+<h:form id = "bidaiBerria">
+<h3>SARTU BIDAI BERRIAREN DATU GUZTIAK, MESEDEZ</h3>
+
+<table>
+<tr>
+<td>Irteera hiria: </td>
+<td><p:inputText id = "depart" value="#{CreateRide.fromCity}"></p:inputText></td>
+</tr>
+
+<tr>
+<td>Helmuga hiria: </td>
+<td><p:inputText id = "arrival" value="#{CreateRide.toCity}"></p:inputText></td>
+</tr>
+
+<tr>
+<td>Eserleku kopurua: </td>
+<td><p:inputText id = "seats" value="#{CreateRide.seats}"></p:inputText></td>
+</tr>
+
+<tr>
+<td>Kostua: </td>
+<td><p:inputText id = "price" value="#{CreateRide.price}"></p:inputText></td>
+</tr>
+
+
+<tr>
+<td>Data: </td>
+<td><p:calendar id="data" value="#{CreateRide.date}" navigator="true" mode="popup">
+<p:ajax event="dateSelect" listener="#{CreateRide.onDateSelect}" process="@form" update="@form"/>
+</p:calendar></td></tr>
+
+</table>
+
+<p:commandButton value="Bidaia sortu" action="#{CreateRide.createRide}"/>
+<p:commandButton value="Atzera" action = "SelectOption?faces-redirect=true"/>
+</h:form>
+
+
+</h:body>
+</f:view>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+<f:view>
+<h:head>
+    <title>Query Rides - RIDESJSF PROIEKTUA - Aitor Seises</title>
+</h:head>
+
+<h:body>
+
+<h:form id="queryRidesForm">
+
+<table>
+       <tr>
+        <td><p:outputLabel value="Irteera hiria"/></td>
+        <td><h:selectOneMenu value="#{QueryRides.fromCity}">
+    		<f:selectItems value="#{QueryRides.cities}" />
+    		<f:ajax listener="#{QueryRides.updateArrivalCities}" render="arrivalMenu" />
+			</h:selectOneMenu></td>
+        <h:outputText value="" /> 
+		</tr>
+		
+		<tr>
+        <td><p:outputLabel value="Helmuga hiria"/></td>
+        <td><h:selectOneMenu id="arrivalMenu" value="#{QueryRides.toCity}">
+    <f:selectItems value="#{QueryRides.arrivalCities}" />
+</h:selectOneMenu></td>
+        <h:outputText value="" />
+		</tr>
+		
+		<tr>
+        <td><p:outputLabel value="Bidaiaren data"/></td>
+        <td><p:calendar value="#{QueryRides.date}"
+                    navigator="true"
+                    mode="popup"
+                    pattern="dd/MM/yyyy" /></td>
+        <h:outputText value="" />
+		</tr>
+
+    <h:outputText value="Rides" style="font-size:16px; font-weight:bold;"/>
+
+</table>
+<p:commandButton value="Bilatu" action="#{QueryRides.search}" update="@form"/>
+
+    <p:dataTable value="#{QueryRides.rides}" var="r" style="width:450px">
+
+        <p:column headerText="Gidaria">
+            <h:outputText value="#{r.driver.name}" />
+        </p:column>
+
+        <p:column headerText="Eserlekuak">
+            <h:outputText value="#{r.getnPlaces()}" />
+        </p:column>
+
+        <p:column headerText="Kostua">
+            <h:outputText value="#{r.price}" />
+        </p:column>
+        
+        <p:column headerText="Erreserbatu">
+        <p:commandButton value="Erreserbatu" 
+                         action="#{QueryRides.bookSelectedRide(r)}"
+                         update="@form" 
+                         rendered="#{r.nPlaces > 0}">
+             <p:confirm header="Confirmación" message="Ziur zaude??"/>
+        </p:commandButton>
+        
+        <h:outputText value="Beteta" rendered="#{r.nPlaces == 0}" style="color:red; font-weight:bold;"/>
+    </p:column>
+
+    </p:dataTable>
+
+    <br/><br/>
+
+    <p:commandButton value="Atzera" action="SelectOption?faces-redirect=true"/>
+
+
+<p:dialog header="Erreserba eginda" widgetVar="successDialog" modal="true" resizable="false" closable="false">
+    <h:panelGrid columns="1" style="text-align:center;">
+        
+        <h:outputText value="Erreserba ondo gorde da" style="font-weight:bold;"/>
+        <br/>
+        
+        <p:commandButton value="Onartu" 
+                         action="SelectOption?faces-redirect=true" 
+                         style="width:100%"/>
+    </h:panelGrid>
+</p:dialog>
+
+<p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true" width="350">
+        <p:commandButton value="Ez" type="button" styleClass="ui-confirmdialog-no ui-button-flat"/>
+        <p:commandButton value="Bai" type="button" styleClass="ui-confirmdialog-yes" />
+    </p:confirmDialog>
+</h:form>
+
+</h:body>
+</f:view>
+</html>
